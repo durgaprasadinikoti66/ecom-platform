@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to professional corporate color palette from design brief */
+  --background: #ffffff; /* Clean white background */
+  --foreground: #1f2937; /* Strong dark gray for text */
+  --card: #f1f5f9; /* Light gray for cards */
+  --card-foreground: #1f2937; /* Dark text on cards */
+  --popover: #ffffff; /* White popover background */
+  --popover-foreground: #1f2937; /* Dark popover text */
+  --primary: #1f2937; /* Professional dark gray primary */
+  --primary-foreground: #ffffff; /* White text on primary */
+  --secondary: #6b7280; /* Medium gray secondary */
+  --secondary-foreground: #ffffff; /* White text on secondary */
+  --muted: #f1f5f9; /* Light gray muted background */
+  --muted-foreground: #6b7280; /* Medium gray muted text */
+  --accent: #8b5cf6; /* Refined purple accent */
+  --accent-foreground: #ffffff; /* White text on accent */
+  --destructive: #e11d48; /* Professional red for errors */
+  --destructive-foreground: #ffffff; /* White text on destructive */
+  --border: #e5e7eb; /* Light gray borders */
+  --input: #f9fafb; /* Very light gray input background */
+  --ring: rgba(139, 92, 246, 0.5); /* Purple focus ring */
+  --chart-1: #6366f1; /* Professional chart colors */
+  --chart-2: #f59e0b;
+  --chart-3: #10b981;
+  --chart-4: #ef4444;
+  --chart-5: #3b82f6;
+  --radius: 0.5rem;
+  --sidebar: #f1f5f9; /* Light gray sidebar */
+  --sidebar-foreground: #1f2937; /* Dark sidebar text */
+  --sidebar-primary: #1f2937; /* Dark primary in sidebar */
+  --sidebar-primary-foreground: #ffffff; /* White primary text */
+  --sidebar-accent: #8b5cf6; /* Purple accent in sidebar */
+  --sidebar-accent-foreground: #ffffff; /* White accent text */
+  --sidebar-border: #e5e7eb; /* Light gray sidebar borders */
+  --sidebar-ring: rgba(139, 92, 246, 0.5); /* Purple focus ring */
+
+  /* Updated gradients for professional corporate aesthetic */
+  --gradient-primary: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+  --gradient-secondary: linear-gradient(135deg, #6b7280 0%, #9ca3af 100%);
+  --gradient-accent: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  --gradient-background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+}
+
+.dark {
+  /* Updated dark mode for professional corporate theme */
+  --background: #0f172a; /* Deep slate background */
+  --foreground: #f1f5f9; /* Light text */
+  --card: #1e293b; /* Dark slate card */
+  --card-foreground: #f1f5f9; /* Light card text */
+  --popover: #1e293b; /* Dark popover */
+  --popover-foreground: #f1f5f9; /* Light popover text */
+  --primary: #f1f5f9; /* Light primary for dark mode */
+  --primary-foreground: #0f172a; /* Dark text on primary */
+  --secondary: #64748b; /* Slate secondary */
+  --secondary-foreground: #f1f5f9; /* Light secondary text */
+  --muted: #334155; /* Dark muted */
+  --muted-foreground: #94a3b8; /* Light muted text */
+  --accent: #a78bfa; /* Brighter purple accent for dark mode */
+  --accent-foreground: #0f172a; /* Dark accent text */
+  --destructive: #f87171; /* Softer red for dark mode */
+  --destructive-foreground: #f1f5f9; /* Light destructive text */
+  --border: #334155; /* Dark border */
+  --input: #1e293b; /* Dark input */
+  --ring: rgba(167, 139, 250, 0.5); /* Purple focus ring */
+  --chart-1: #818cf8; /* Adjusted chart colors for dark mode */
+  --chart-2: #fbbf24;
+  --chart-3: #34d399;
+  --chart-4: #f87171;
+  --chart-5: #60a5fa;
+  --sidebar: #1e293b; /* Dark sidebar */
+  --sidebar-foreground: #f1f5f9; /* Light sidebar text */
+  --sidebar-primary: #f1f5f9; /* Light primary */
+  --sidebar-primary-foreground: #0f172a; /* Dark text */
+  --sidebar-accent: #a78bfa; /* Purple accent */
+  --sidebar-accent-foreground: #0f172a; /* Dark accent text */
+  --sidebar-border: #334155; /* Dark border */
+  --sidebar-ring: rgba(167, 139, 250, 0.5); /* Purple focus ring */
+
+  /* Dark mode gradients for professional aesthetic */
+  --gradient-primary: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  --gradient-secondary: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
+  --gradient-accent: linear-gradient(135deg, #a78bfa 0%, #c4b5fd 100%);
+  --gradient-background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .bg-gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .bg-gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .glass {
+    backdrop-filter: blur(16px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-dark {
+    backdrop-filter: blur(16px);
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes glow {
+  from {
+    /* Updated glow animation for professional purple accent */
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+  }
+  to {
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.6), 0 0 40px rgba(167, 139, 250, 0.3);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
